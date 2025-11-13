@@ -3,7 +3,8 @@ package FUTBOLISTAS;
 import java.util.Scanner;
 
 public class ejercicio {
-    static void main() {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
         String[][] jugadores = {
                 {"Jude Bellingham", "21", "Centrocampista", "Real Madrid"},
                 {"Vini Jr", "24", "Delantero", "Real Madrid"},
@@ -55,11 +56,11 @@ public class ejercicio {
                 {"L","L","L","L"},
                 {"L","L","L","L"},
                 {"L","L","L","L"},
+                {"L","L","L","L"},
 
         };
-        Scanner sc = new Scanner(System.in);
         boolean bandera = false;
-        while (bandera == false) {
+        while (bandera != true) {
             System.out.println("Elige una opcion (ej a,b,c,d,e,f)");
             System.out.println(
                     "        a. Ingresar jugador.\n" +
@@ -68,7 +69,7 @@ public class ejercicio {
                     "        d. Eliminar jugador.\n" +
                     "        e. Ver información.\n" +
                     "        f. Salir");
-            String opcion = sc.nextLine();
+            String opcion = sc.next();
             switch (opcion) {
                 case "a":
                     for (int i = 0; i < jugadores.length; i++) {
@@ -76,22 +77,27 @@ public class ejercicio {
                             System.out.println("libres "+i);
                         }
                     }
-                    int posi = sc.nextInt();
-                    System.out.println("di nombre jugador");
-                    String nombren = sc.next();
-                    jugadores[posi][0] = nombren;
-                    System.out.println("edad jugador");
-                    String edad = sc.next();
-                    jugadores[posi][1] =edad;
-                    System.out.println("Posicion jugador");
-                    String posicionnueva = sc.next();
-                    jugadores[posi][2] =posicionnueva;
-                    System.out.println("equipo jugador");
-                    String equiponew = sc.next();
-                    jugadores[posi][3] =equiponew;
+                        int posi = sc.nextInt();
+                        String nada = sc.nextLine();
+                        System.out.println("di nombre jugador");
+                        String nombren = sc.nextLine();
+                        jugadores[posi][0] = nombren;
+                        System.out.println("edad jugador");
+                        String edad = sc.nextLine();
+                        jugadores[posi][1] = edad;
+                        System.out.println("Posicion jugador");
+                        String posicionnueva = sc.nextLine();
+                        jugadores[posi][2] = posicionnueva;
+                        System.out.println("equipo jugador");
+                        String equiponew = sc.nextLine();
+                        jugadores[posi][3] = equiponew;
+
+
                     break;
+
                 case "b":
                     System.out.println("que equipo quiere buscar ");
+                    nada = sc.nextLine();
                     String equipo = sc.nextLine();
                     for (int i = 0; i < jugadores.length; i++) {
                         if (equipo.equalsIgnoreCase(jugadores[i][3])) {
@@ -107,7 +113,7 @@ public class ejercicio {
                     for (int i = 0; i < jugadores.length; i++) {
                         if (nombre.equalsIgnoreCase(jugadores[i][0])) {
                             for (int j = 0; j < jugadores[i].length; j++) {
-                                System.out.println(jugadores[i][j]);
+                                System.out.print(jugadores[i][j]);
                             }
 
                         }
@@ -116,12 +122,12 @@ public class ejercicio {
                     break;
                 case "d":
                     System.out.println("que jugador quieres eliminar");
-                    String eliminar = sc.nextLine();
-                    for (int i = 0; i < jugadores.length; i++) {
-                        if (eliminar.equalsIgnoreCase(jugadores[i][0])) {
+                    int eliminar = sc.nextInt();
+                    for (int i = 0; i < jugadores.length; i++){
+                        if (eliminar==i) {
                             for (int j = 0; j < jugadores[i].length; j++) {
                                 jugadores[i][j] = "L";
-                                System.out.println(jugadores[i][0]);
+                                System.out.println(jugadores[i][j]);
                             }
                         }
                     }
@@ -134,6 +140,7 @@ public class ejercicio {
                     case "f":
                         bandera = true;
                         break;
+
                         default:
                             System.out.println("opcion incorrecta");
                             break;
